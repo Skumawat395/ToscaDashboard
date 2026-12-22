@@ -32,6 +32,7 @@ from result_store import (
     DATABASE_FILE,
     get_dashboard_results,
     get_results_version,
+    report_filename,
     sync_pending_runs,
     sync_status,
 )
@@ -110,6 +111,10 @@ def dashboard():
 
 
 ASSET_FILES = {"tf-logo.png", "tf-logo.svg"}
+REPORT_DIRECTORY = Path(
+    os.getenv("TOSCA_REPORT_DIRECTORY")
+    or r"C:\Users\sapna\OneDrive - THOUGHT FRAMEWORKS\Himalaya\Reports\ReportFromQuery"
+)
 
 
 @app.get("/assets/<name>")
@@ -119,6 +124,23 @@ def asset(name: str):
     if name not in ASSET_FILES or not path.exists():
         return "Not found", 404
     return send_file(path)
+
+
+@app.get("/api/report/<project>/<module>")
+@login_required
+def report_pdf(project: str, module: str):
+    """Serve the real PDF printed by Tosca for a project/module."""
+    filename = report_filename(project, module)
+    if not filename:
+        return jsonify({"error": "No Tosca report is configured for this project/module."}), 404
+
+    path = REPORT_DIRECTORY / filename
+    if not path.is_file():
+        return jsonify({
+            "error": f"Tosca report not found: {filename}",
+            "report_directory": str(REPORT_DIRECTORY),
+        }), 404
+    return send_file(path, mimetype="application/pdf", as_attachment=False, download_name=filename)
 
 
 @app.get("/execution")

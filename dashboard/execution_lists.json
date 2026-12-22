@@ -10,8 +10,8 @@
   ],
   "default_environment": "QA",
   "lists": {
-    "QM_RISE_QA_SeparateExeList": { "project": "RISE_INDIA", "module": "QM", "environment": "QA" },
-    "MM_RISE_QA_SeparateExeList": { "project": "RISE_INDIA", "module": "MM", "environment": "QA" },
+    "QM_RISE_QA": { "project": "RISE_INDIA", "module": "QM", "environment": "QA" },
+    "MM_RISE_QA": { "project": "RISE_INDIA", "module": "MM", "environment": "QA" },
     "PM_RISE_QA":                 { "project": "RISE_INDIA", "module": "PM", "environment": "QA", "renamed_from": ["PM_Raise_QA"] },
     "PP_RISE_QA":                 { "project": "RISE_INDIA", "module": "PP", "environment": "QA" },
     "SD_RISE_QA":                 { "project": "RISE_INDIA", "module": "SD", "environment": "QA" },

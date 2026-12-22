@@ -1630,8 +1630,17 @@ document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', 
 function openReportForRow(row){
   const pdfPath = row.ReportPath || row.ReportFile || row.ReportUrl || row.PdfPath || row.Report;
   if(pdfPath){
-    // a real Tosca-generated PDF path/URL was supplied by the server — open it directly
-    window.open(pdfPath, '_blank');
+    // Resolve relative API paths correctly under IIS sub-paths such as /automationreports/.
+    const reportUrl = new URL(pdfPath, window.location.href).toString();
+    fetch(reportUrl, { method: 'HEAD', credentials: 'same-origin' })
+      .then(response => {
+        if(response.ok){
+          window.open(reportUrl, '_blank');
+        } else {
+          openReport(row);
+        }
+      })
+      .catch(() => openReport(row));
   } else if(window.jspdf){
     // no server-side PDF available — build a full execution report PDF for this test case
     generatePDFReport(row);

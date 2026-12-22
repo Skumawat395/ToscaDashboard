@@ -5,6 +5,7 @@ import importlib
 import os
 import sys
 import unittest
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -64,6 +65,26 @@ class PrefixTests(unittest.TestCase):
         html = self.client.get("/automationreports/").get_data(as_text=True)
         for absolute in ("fetch('/api", 'src="/assets', "assign('/"):
             self.assertNotIn(absolute, html)
+
+    def test_real_report_pdf_is_served_under_prefix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pdf = Path(directory) / "RISE_QM_Report.pdf"
+            pdf.write_bytes(b"%PDF-test")
+            with patch.object(self.server, "REPORT_DIRECTORY", Path(directory)):
+                with patch.object(self.server, "DASHBOARD_USERNAME", "u"), patch.object(
+                    self.server, "DASHBOARD_PASSWORD", "p"
+                ):
+                    login = self.client.post(
+                        "/automationreports/api/login",
+                        json={"username": "u", "password": "p"},
+                    )
+                    self.assertEqual(login.status_code, 200)
+                    response = self.client.get(
+                        "/automationreports/api/report/RISE_INDIA/QM"
+                    )
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.mimetype, "application/pdf")
+                    response.close()
 
 
 class NoPrefixTests(unittest.TestCase):

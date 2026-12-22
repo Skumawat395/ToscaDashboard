@@ -153,6 +153,22 @@ def classify_list(folder_name: str, list_name: str) -> dict[str, str]:
     }
 
 
+REPORT_FILENAMES = {
+    ("RISE_INDIA", "QM"): "RISE_QM_Report.pdf",
+    ("RISE_INDIA", "MM"): "RISE_MM_Report.pdf",
+    ("RISE_INDIA", "PM"): "RISE_PM_Report.pdf",
+    ("RISE_INDIA", "PP"): "RISE_PP_Report.pdf",
+    ("RISE_INDIA", "SD"): "RISE_SD_Report.pdf",
+    ("ROW", "MM"): "ROW_MM_Report.pdf",
+    ("ROW", "SD"): "ROW_SD_Report.pdf",
+}
+
+
+def report_filename(project: str, module: str) -> str | None:
+    """Return the real Tosca PDF name for a dashboard project/module."""
+    return REPORT_FILENAMES.get((str(project).strip().upper(), str(module).strip().upper()))
+
+
 def _result_identity(record: dict[str, Any]) -> tuple[str, str, str, str | None]:
     """One Tosca test case log = folder + execution list + test case + start time.
 
@@ -335,6 +351,12 @@ def _to_dashboard_row(item: dict[str, Any]) -> dict[str, Any]:
     # environment_name / module_name hold the raw Tosca folder and execution list
     # names; execution_lists.json turns them into project / module / environment.
     info = classify_list(item["environment_name"], item["module_name"])
+    pdf_filename = report_filename(info["project"], info["module"])
+    report_path = (
+        f"api/report/{info['project']}/{info['module']}"
+        if pdf_filename
+        else ""
+    )
     item.update(
         {
             "Environment_Name": item["environment_name"],
@@ -345,6 +367,8 @@ def _to_dashboard_row(item: dict[str, Any]) -> dict[str, Any]:
             "Environment": info["environment"],
             "Module": info["module"],
             "ExecutionList": info["execution_list"],
+            "ReportPath": report_path,
+            "ReportFile": pdf_filename or "",
             "TestCaseName": item["testcase_name"],
             "Result": item["result"],
             "StartTime": item["start_time"],

@@ -7,7 +7,7 @@ if hasattr(sys.stdout, "reconfigure"):
 import json
 from datetime import datetime
 from pathlib import Path
-from result_store import DATABASE_FILE, DATA_DIR, get_execution_results
+from result_store import DATABASE_FILE, DATA_DIR, get_execution_results, report_filename
 
 # ============================================================
 # TRICENTIS TOSCA SAP RELEASE QUALITY INTELLIGENCE DASHBOARD - LOCAL DATABASE DATA GENERATOR
@@ -34,7 +34,7 @@ from result_store import DATABASE_FILE, DATA_DIR, get_execution_results
 # - Dummy/sample data is disabled.
 # - Local /api/results live fetch is disabled so it cannot
 #   overwrite the Excel data.
-# - Report column is blank; no fake PDF is generated.
+# - Report links point to the real Tosca PDFs exposed by the live server.
 # ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -132,10 +132,13 @@ def read_local_database():
         testcase = text(row.get("TestCase_Name"))
         if not testcase or not start:
             continue
+        project = text(row.get("Project"))
+        module = text(row.get("Module"))
+        pdf_filename = report_filename(project, module)
         records.append({
-            "Project": text(row.get("Project")),
+            "Project": project,
             "Environment": text(row.get("Environment")),
-            "Module": text(row.get("Module")),
+            "Module": module,
             "ExecutionList": text(row.get("ExecutionList")),
             "TestCaseName": testcase,
             "Result": text(row.get("Result")),
@@ -144,7 +147,8 @@ def read_local_database():
             "EndTime": fmt_datetime(row.get("EndTime")),
             "CreatedBy": text(row.get("CreatedBy")),
             "CreatedAt": fmt_datetime(row.get("CreatedAt")),
-            "ReportPath": "",
+            "ReportPath": f"api/report/{project}/{module}" if pdf_filename else "",
+            "ReportFile": pdf_filename or "",
             "run_id": text(row.get("run_id")),
         })
 
@@ -281,25 +285,8 @@ def generate_dashboard(records):
     )
 
     # --------------------------------------------------------
-    # 6. Keep Report column but leave it BLANK.
+    # 6. Keep real Tosca report links enabled.
     # --------------------------------------------------------
-    report_start = html.find("function openReportForRow(row){")
-    report_end = html.find("\n\nfunction renderTable", report_start)
-
-    if report_start != -1 and report_end != -1:
-        blank_report = """function openReportForRow(row){
-  // Real Tosca execution PDF is not connected yet.
-  // Intentionally blank.
-}"""
-
-        html = html[:report_start] + blank_report + html[report_end:]
-
-    html = replace_required(
-        html,
-        "const SHOW_REPORT_LINKS = true;",
-        "const SHOW_REPORT_LINKS = false;",
-        "report link switch"
-    )
 
     # Static snapshot: there is no live server to sync with.
     html = html.replace(
@@ -340,7 +327,7 @@ def generate_dashboard(records):
     print(f"Records written: {len(records)}")
     print("Dummy data: DISABLED")
     print("Live API overwrite: DISABLED")
-    print("Report PDF: BLANK")
+    print("Report PDF: REAL TOSCA PDF ENDPOINT")
     print("Login/Dashboard (latest report + report dropdown): PRESERVED")
 
 

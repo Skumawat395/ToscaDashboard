@@ -13,7 +13,7 @@ updateall
 // RISE - QM
 // ==============================================
 
-JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/QM_RISE_QA_SeparateExeList"
+JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/QM_RISE_QA"
 
 // Get Environment
 cn ..
@@ -21,7 +21,7 @@ cn ..
 get Name
 
 // Go back to QM ExecutionList
-JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/QM_RISE_QA_SeparateExeList"
+JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/QM_RISE_QA"
 
 // Get Module
 get Name
@@ -34,7 +34,7 @@ For "=>SUBPARTS:ExecutionEntry" CallOnEach "scripts\\GetIndividualResult.tcs"
 // RISE - MM
 // ==============================================
 
-JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/MM_RISE_QA_SeparateExeList"
+JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/MM_RISE_QA"
 
 // Get Environment
 cn ..
@@ -42,7 +42,7 @@ cn ..
 get Name
 
 // Go back to MM ExecutionList
-JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/MM_RISE_QA_SeparateExeList"
+JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/MM_RISE_QA"
 
 // Get Module
 get Name
@@ -140,7 +140,7 @@ For "=>SUBPARTS:ExecutionEntry" CallOnEach "scripts\\GetIndividualResult.tcs"
 // ROW - SD
 // ==============================================
 
-JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD"
+JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD_Dex"
 
 // Get Environment
 cn ..
@@ -148,7 +148,7 @@ cn ..
 get Name
 
 // Go back to ROW SD ExecutionList
-JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD"
+JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD_Dex"
 
 // Get Module
 get Name
@@ -161,6 +161,7 @@ For "=>SUBPARTS:ExecutionEntry" CallOnEach "scripts\\GetIndividualResult.tcs"
 // GENERATE REPORTS
 // ==============================================
 
-// Call "scripts\\GenerateTestCaseReport.tcs"
+// Print the real module PDFs used by the Dashboard View report links.
+Call "scripts\\GenerateTestCaseReport.tcs"
 
 Exit

@@ -12,6 +12,6 @@
 //
 //=====================================================
 
-For "->SORT(=>SUPERPART:ExecutionList->ExecutionLogs[Name==\"ActualLog\"]->TestCaseLogs,\"-StartTime\")" CallOnEach "scripts\\GetTestCaseLog.tcs"
+For "->SORT(=>SUPERPART:ExecutionList->ExecutionLogs[Name==\"ActualLog\"]->TestCaseLogs,\"-StartTime\")" CallOnEach "GetTestCaseLog.tcs"
 
 Exit

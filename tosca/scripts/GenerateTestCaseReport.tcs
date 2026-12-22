@@ -8,7 +8,7 @@ updateall
 // RISE - QM
 // =============================
 
-JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/QM_RISE_QA_SeparateExeList"
+JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/QM_RISE_QA"
 
 task "Print Report ... ExecutionEntries with detailed logs"
 
@@ -18,7 +18,7 @@ task "Print Report ... ExecutionEntries with detailed logs"
 // RISE - MM
 // =========================
 
-JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/MM_RISE_QA_SeparateExeList"
+JumpToNode "/Execution/ExecutionLists/RISE_INDIA/2_Review/MM_RISE_QA"
 
 task "Print Report ... ExecutionEntries with detailed logs"
 
@@ -68,7 +68,7 @@ task "Print Report ... ExecutionEntries with detailed logs"
 // ROW - SD
 // =========================
 
-JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD"
+JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD_Dex"
 
 task "Print Report ... ExecutionEntries with detailed logs"
 

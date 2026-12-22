@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # dashboard/
 from result_store import (  # noqa: E402
     classify_list,
     get_execution_results,
+    report_filename,
     save_execution_run,
     save_new_executions,
     sync_pending_runs,
@@ -168,6 +169,12 @@ class ResultStoreTests(unittest.TestCase):
              "environment": "QA", "execution_list": "XX_NEW_LIST"},
         )
         self.assertEqual(classify_list("ROW", "ROW_SD")["module"], "SD")
+
+    def test_real_report_filename_is_mapped_by_project_and_module(self):
+        self.assertEqual(report_filename("RISE_INDIA", "QM"), "RISE_QM_Report.pdf")
+        self.assertEqual(report_filename("RISE_INDIA", "SD"), "RISE_SD_Report.pdf")
+        self.assertEqual(report_filename("ROW", "MM"), "ROW_MM_Report.pdf")
+        self.assertIsNone(report_filename("NEW_PROJECT", "XX"))
 
 
 if __name__ == "__main__":
