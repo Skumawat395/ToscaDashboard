@@ -117,6 +117,7 @@ Copy `dashboard\.env.example` to `data\.env` and fill in every value:
 | `SUPABASE_KEY` | The **secret / service_role** key (`sb_secret_...`). A publishable or anon key won't work. |
 | `RESULTS_SOURCE` | Where the dashboard reads from: `auto` (Supabase, falling back to local), `supabase`, or `local`. |
 | `RUN_GAP_MINUTES` | Optional, default `60`. Minutes with no test case running that separate two executions into two reports. |
+| `TOSCA_REPORT_DIRECTORY` | Folder that contains the real PDFs printed by Tosca, for example `C:\Users\sapna\OneDrive - THOUGHT FRAMEWORKS\Himalaya\Reports\ReportFromQuery`. |
 | `TOSCA_TCSHELL` | Full path to `TCShell.exe`. |
 | `TOSCA_WORKSPACE` | Full path to the `.tws` workspace file. |
 | `TOSCA_AUTH` | Base64 client credentials for TCShell `-auth`. |
@@ -217,7 +218,7 @@ Open **http://127.0.0.1:5000** and log in with `DASHBOARD_USERNAME` / `DASHBOARD
 ## 6. Common changes
 
 **Add a new execution list:**
-1. In `tosca\GetResults.tcs`, copy one of the existing blocks and change both `JumpToNode` paths. Adjust the number of `cn ..` lines so the first `get Name` lands on the **project** folder (RISE_INDIA, ROW), because it sits at a different depth in different lists. Script paths inside `.tcs` files are relative to `tosca\`, for example `"scripts\\GetIndividualResult.tcs"`.
+1. In `tosca\GetResults.tcs`, copy one of the existing blocks and change both `JumpToNode` paths. Adjust the number of `cn ..` lines so the first `get Name` lands on the **project** folder (RISE_INDIA, ROW), because it sits at a different depth in different lists. Script paths are relative to the calling script: from `GetResults.tcs`, use `"scripts\\GetIndividualResult.tcs"`; for calls between files in `tosca\scripts\`, use the sibling filename, such as `"GetTestCaseLog.tcs"`.
 2. In `dashboard\execution_lists.json`, add the list with its `project`, `module` and `environment`. A list missing from this file still appears, but under its full list name and the `default_environment`.
 
 **Rename an execution list in Tosca:** update its `JumpToNode` paths in `tosca\GetResults.tcs`, rename its key in `execution_lists.json`, and add the old name to `renamed_from`. Its history stays together and old logs are not imported again.
