@@ -65,6 +65,8 @@ if errorlevel 1 (
     echo ERROR: TCShell failed. Its output is in data\RawData.new.txt. Nothing was imported.
     goto :fail
 )
+python -c "from pathlib import Path; p=Path('data/RawData.new.txt'); t=p.read_text(encoding='utf-8-sig', errors='replace') if p.exists() else ''; ok='Name:' in t and 'Result:' in t and 'StartTime:' in t and 'could not be loaded' not in t.lower(); raise SystemExit(0 if ok else 1)"
+if errorlevel 1 goto :tcshell_failed
 move /y "data\RawData.new.txt" "data\RawData.txt" >nul
 
 :: ---------------------------------------------------------------
@@ -114,6 +116,10 @@ echo   Dashboard: %DASHBOARD_URL%
 echo ===================================================
 if not defined AUTO pause
 exit /b 0
+
+:tcshell_failed
+echo ERROR: TCShell returned no usable extraction. Its output is in data\RawData.new.txt. Nothing was imported.
+goto :fail
 
 :fail
 echo ===================================================

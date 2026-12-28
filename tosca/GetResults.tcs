@@ -140,7 +140,7 @@ For "=>SUBPARTS:ExecutionEntry" CallOnEach "scripts\\GetIndividualResult.tcs"
 // ROW - SD
 // ==============================================
 
-JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD_Dex"
+JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD"
 
 // Get Environment
 cn ..
@@ -148,7 +148,7 @@ cn ..
 get Name
 
 // Go back to ROW SD ExecutionList
-JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD_Dex"
+JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD"
 
 // Get Module
 get Name
@@ -162,6 +162,6 @@ For "=>SUBPARTS:ExecutionEntry" CallOnEach "scripts\\GetIndividualResult.tcs"
 // ==============================================
 
 // Print the real module PDFs used by the Dashboard View report links.
-Call "scripts\\GenerateTestCaseReport.tcs"
+// Call "scripts\\GenerateTestCaseReport.tcs"
 
 Exit

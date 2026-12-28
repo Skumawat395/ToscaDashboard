@@ -176,6 +176,23 @@ class ResultStoreTests(unittest.TestCase):
         self.assertEqual(report_filename("ROW", "MM"), "ROW_MM_Report.pdf")
         self.assertIsNone(report_filename("NEW_PROJECT", "XX"))
 
+    def test_dashboard_row_derives_month_from_day_first_timestamp(self):
+        record = dict(
+            self.records[0],
+            Environment_Name="ROW",
+            Module_Name="ROW_SD",
+            StartTime="28-12-2026 10:15:00",
+        )
+        save_execution_run([record], self.db_path)
+        row = get_execution_results(self.db_path)[0]
+        self.assertEqual(row["Month"], "2026-12")
+        self.assertEqual(row["StartTime"], "2026-12-28T10:15:00")
+
+    def test_rows_without_parseable_timestamps_are_not_returned(self):
+        record = dict(self.records[0], StartTime=None, EndTime=None)
+        save_execution_run([record], self.db_path)
+        self.assertEqual(get_execution_results(self.db_path), [])
+
 
 if __name__ == "__main__":
     unittest.main()

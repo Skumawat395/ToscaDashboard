@@ -68,7 +68,7 @@ task "Print Report ... ExecutionEntries with detailed logs"
 // ROW - SD
 // =========================
 
-JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD_Dex"
+JumpToNode "/Execution/ExecutionLists/ROW/03_Approved/ROW_SD"
 
 task "Print Report ... ExecutionEntries with detailed logs"
 

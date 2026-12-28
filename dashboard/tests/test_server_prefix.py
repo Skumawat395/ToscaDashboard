@@ -66,6 +66,11 @@ class PrefixTests(unittest.TestCase):
         for absolute in ("fetch('/api", 'src="/assets', "assign('/"):
             self.assertNotIn(absolute, html)
 
+    def test_flaky_counts_follow_the_open_execution(self):
+        html = self.client.get("/automationreports/").get_data(as_text=True)
+        self.assertIn("selectedMonth ? rows : (selMonth ? monthRows(selMonth) : rows)", html)
+        self.assertIn("Runs in execution", html)
+
     def test_real_report_pdf_is_served_under_prefix(self):
         with tempfile.TemporaryDirectory() as directory:
             pdf = Path(directory) / "RISE_QM_Report.pdf"

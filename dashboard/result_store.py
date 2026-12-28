@@ -70,6 +70,17 @@ def _timestamp(value: Any) -> str | None:
     return None
 
 
+def _month_key(value: Any) -> str | None:
+    """Derive YYYY-MM without assuming that a Tosca timestamp is ISO-formatted."""
+    timestamp = _timestamp(value)
+    if not timestamp:
+        return None
+    try:
+        return datetime.fromisoformat(timestamp).strftime("%Y-%m")
+    except ValueError:
+        return None
+
+
 def initialize_database(db_path: Path | str = DATABASE_FILE) -> None:
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -342,12 +353,16 @@ def get_execution_results(db_path: Path | str = DATABASE_FILE) -> list[dict[str,
             """
         ).fetchall()
 
-    return [_to_dashboard_row(dict(row)) for row in rows]
+    return [
+        dashboard_row
+        for row in rows
+        if (dashboard_row := _to_dashboard_row(dict(row))) and dashboard_row.get("Month")
+    ]
 
 
 def _to_dashboard_row(item: dict[str, Any]) -> dict[str, Any]:
     """Add the field aliases used by the dashboard HTML and the reporting scripts."""
-    month = item["start_time"][:7] if item.get("start_time") else None
+    month = _month_key(item.get("start_time"))
     # environment_name / module_name hold the raw Tosca folder and execution list
     # names; execution_lists.json turns them into project / module / environment.
     info = classify_list(item["environment_name"], item["module_name"])
@@ -427,7 +442,11 @@ def get_cloud_execution_results(page_size: int = 1000) -> list[dict[str, Any]]:
         if len(batch) < page_size:
             break
         offset += page_size
-    return [_to_dashboard_row(dict(row)) for row in rows]
+    return [
+        dashboard_row
+        for row in rows
+        if (dashboard_row := _to_dashboard_row(dict(row))) and dashboard_row.get("Month")
+    ]
 
 
 def get_dashboard_results(source: str | None = None) -> tuple[list[dict[str, Any]], str]:
